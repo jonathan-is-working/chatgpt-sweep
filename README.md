@@ -3,7 +3,7 @@
 # 🧹 ChatGPT Sweep
 
 **Bulk-select and delete ChatGPT conversations directly inside your browser.**
-_Zero accounts, zero persistence, fail-closed Manifest V3 extension for Chrome, Brave, Edge, and Firefox._
+_No extra accounts, no saved data, works in Chrome, Brave, Edge, and Firefox._
 
 [![CI](https://img.shields.io/github/actions/workflow/status/jonathan-is-working/chatgpt-sweep/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/jonathan-is-working/chatgpt-sweep/actions/workflows/ci.yml)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-0f766e?style=for-the-badge&logo=googlechrome&logoColor=white)](extension/manifest.json)
@@ -32,12 +32,12 @@ _Zero accounts, zero persistence, fail-closed Manifest V3 extension for Chrome, 
       <td align="center" valign="middle">
         <img src="assets/screenshots/sweep-light.png" alt="Sweep desktop light mode" width="520" />
         <br />
-        <sub>Desktop — Light theme</sub>
+        <sub>Desktop - Light theme</sub>
       </td>
       <td align="center" valign="middle">
         <img src="assets/screenshots/sweep-mobile-dark.png" alt="Sweep mobile dark mode" width="220" />
         <br />
-        <sub>Mobile — Dark theme</sub>
+        <sub>Mobile - Dark theme</sub>
       </td>
     </tr>
   </table>
@@ -47,17 +47,17 @@ _Zero accounts, zero persistence, fail-closed Manifest V3 extension for Chrome, 
 
 ## ✨ Features
 
-- **Fast multi-selection** — Filter loaded chats accent-insensitively, toggle ranges with `Shift + click`, and preview any chat in a new tab.
-- **Explicit confirmation** — Review exact conversation titles before deleting, and stop a running batch safely after the in-flight request.
-- **Fail-closed safety** — Re-verifies your session before every deletion, paces requests sequentially (`1.2s`), and halts immediately on rate limits or account switches.
-- **Zero tracking or storage** — Talks only to your active ChatGPT tab with everything kept in memory inside an isolated Shadow DOM panel.
-- **Cross-browser packaging** — Builds unpacked folders and ZIPs for Chromium browsers and Firefox 140+ from one zero-dependency source.
+- **Multi-select & range pick** - Select conversations one by one, select all visible results, or use `Shift + click` for a range.
+- **Instant title search** - Filter loaded chats by title without worrying about case or accents.
+- **Review before deleting** - Check the exact list of titles before confirming, open any chat in a new tab, or stop mid-batch.
+- **Safe batch deletion** - Stops automatically if your session expires, your account changes, or ChatGPT rate-limits requests.
+- **Private by design** - Runs locally in your browser with no external servers, no tracking, and no stored history.
 
 ---
 
 ## 🚀 Quick Start
 
-**Prerequisites:** Node.js 20+ and Python 3 (only needed to build/package or run tests; the extension itself has zero runtime dependencies).
+**Prerequisites:** Node.js 20+ and Python 3 (only needed to package or run tests; the extension itself has zero runtime dependencies).
 
 ```sh
 git clone https://github.com/jonathan-is-working/chatgpt-sweep.git
@@ -78,7 +78,7 @@ python3 scripts/pack.py
 3. Reload your ChatGPT tab and click **Sweep chats**.
 
 > [!NOTE]
-> Deletions are permanent (`PATCH /backend-api/conversation/{id}` with `is_visible: false`) and rely on ChatGPT's undocumented internal API, which may change over time. Archived chats are not included, and ChatGPT's sidebar updates when you click **Refresh ChatGPT**.
+> Deletions are permanent and use ChatGPT's undocumented internal API, which may change over time. Archived chats are not included, and ChatGPT's sidebar updates when you click **Refresh ChatGPT**.
 
 ---
 
@@ -87,8 +87,8 @@ python3 scripts/pack.py
 | Command | Description |
 | :--- | :--- |
 | `npm run check` | Syntax-check all extension scripts |
-| `npm test` | Run unit tests for the fail-closed API client |
-| `npm run test:browser` | Run offline Chromium MV3 E2E tests and regenerate screenshots |
+| `npm test` | Run unit tests for the API client |
+| `npm run test:browser` | Run offline Chromium E2E tests and regenerate screenshots |
 | `npm run pack` | Build `dist/chrome`, `dist/firefox`, and both ZIP archives |
 | `npm run pack:firefox` | Build only the Firefox package and ZIP |
 
@@ -107,5 +107,5 @@ Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your 
 Inspired by the workflow of [johnvouros/ChatGPT-bulk-delete-chats](https://github.com/johnvouros/ChatGPT-bulk-delete-chats); written independently from scratch with no shared code.
 
 <div align="center">
-  <sub>Built for fast, safe ChatGPT history cleanup.</sub>
+  <sub>Works on chatgpt.com and chat.openai.com in Chrome, Brave, Edge, and Firefox 140+.</sub>
 </div>

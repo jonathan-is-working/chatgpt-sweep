@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Sweep — ChatGPT",
+  "name": "Sweep - ChatGPT",
   "version": "1.0.0",
   "description": "Search, select, and bulk-delete ChatGPT conversations.",
   "action": {

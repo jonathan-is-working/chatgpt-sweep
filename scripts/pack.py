@@ -45,4 +45,4 @@ for browser in (["chrome", "firefox"] if args.browser == "all" else [args.browse
             relative = file.relative_to(source)
             output.write(destination / relative, relative)
         output.write(destination / "README.md", "README.md")
-    print(f"{archive} ({archive.stat().st_size:,} bytes) — dir: {destination}")
+    print(f"{archive} ({archive.stat().st_size:,} bytes) - dir: {destination}")
